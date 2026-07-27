@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <span class="tape-badge mb-3 d-inline-block">404</span>
+  <h1>This project got lost in the workshop.</h1>
+  <p class="text-muted">The page you're looking for doesn't exist or has moved.</p>
+  <a href="{% url 'blog:home' %}" class="btn btn-primary mt-2">Back to homepage</a>
+</div>
+{% endblock %}

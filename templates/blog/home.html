@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container py-4">
+
+  <!-- Hero categories -->
+  <div class="row g-3 mb-5">
+    {% for cat in categories %}
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{{ cat.get_absolute_url }}" class="category-card"
+         style="{% if cat.image %}background-image:url('{{ cat.image.url }}');background-size:cover;background-position:center;{% endif %}">
+        <div class="cat-overlay">
+          <div class="cat-name">{{ cat.name }}</div>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center text-muted py-4">
+      Categories will appear here once you add them in the admin.
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="row">
+    <div class="col-lg-8">
+
+      <!-- Featured article -->
+      {% if featured %}
+      <a href="{{ featured.get_absolute_url }}" class="text-decoration-none">
+        <div class="hero-featured mb-5" style="{% if featured.featured_image %}background-image:url('{{ featured.featured_image.url }}');{% else %}background: linear-gradient(160deg, var(--color-primary), var(--color-secondary));{% endif %}">
+          <div class="hero-content">
+            <span class="tape-badge mb-2 d-inline-block">{{ featured.category.name }}</span>
+            <h1 class="fw-bold mt-2">{{ featured.title }}</h1>
+            <p class="mb-1">{{ featured.excerpt }}</p>
+            <span class="small"><i class="bi bi-clock"></i> {{ featured.reading_time_minutes }} min read &middot; Continue reading →</span>
+          </div>
+        </div>
+      </a>
+      {% endif %}
+
+      <h2 class="mb-4">Latest Tutorials</h2>
+      <div class="row g-4 mb-5">
+        {% for post in latest_posts %}
+        <div class="col-md-4">
+          <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-reset">
+            <div class="post-card">
+              {% if post.featured_image %}
+              <img src="{{ post.featured_image.url }}" class="post-thumb" alt="{{ post.title }}">
+              {% else %}
+              <div class="post-thumb d-flex align-items-center justify-content-center text-white">
+                <i class="bi bi-image fs-1"></i>
+              </div>
+              {% endif %}
+              <div class="post-body">
+                <span class="tape-badge">{{ post.category.name }}</span>
+                <div class="post-title">{{ post.title }}</div>
+                <p class="small text-muted mt-1 mb-2">{{ post.excerpt|truncatewords:16 }}</p>
+                <div class="post-meta d-flex justify-content-between">
+                  <span>{{ post.author.username|default:"DIYHub Team" }}</span>
+                  <span><i class="bi bi-clock"></i> {{ post.reading_time_minutes }} min &middot; <i class="bi bi-eye"></i> {{ post.views }}</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+        {% empty %}
+        <div class="col-12 text-muted">No tutorials published yet — add your first post in the admin.</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+      <div class="sidebar-card">
+        <h5><i class="bi bi-search"></i> Search projects</h5>
+        <form action="{% url 'blog:search' %}" method="get" class="d-flex gap-2">
+          <input type="search" name="q" class="form-control form-control-sm" placeholder="e.g. bookshelf, patio…">
+          <button class="btn btn-sm btn-primary">Go</button>
+        </form>
+      </div>
+
+      <div class="sidebar-card">
+        <h5><i class="bi bi-fire"></i> Popular Guides</h5>
+        <ul class="list-unstyled small mb-0">
+          {% for post in popular_posts %}
+          <li class="mb-2 pb-2 {% if not forloop.last %}border-bottom{% endif %}">
+            <a href="{{ post.get_absolute_url }}" class="fw-semibold text-reset text-decoration-none">{{ post.title }}</a>
+            <div class="text-muted"><i class="bi bi-eye"></i> {{ post.views }} views</div>
+          </li>
+          {% empty %}
+          <li class="text-muted">Nothing trending yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <h5><i class="bi bi-tags"></i> Categories</h5>
+        <div class="d-flex flex-wrap gap-2">
+          {% for cat in categories %}
+          <a href="{{ cat.get_absolute_url }}" class="tape-badge text-decoration-none">{{ cat.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="newsletter-box">
+        <h5 class="text-white"><i class="bi bi-envelope"></i> Weekly project drop</h5>
+        <p class="small mb-2">One new tutorial, every week. No spam.</p>
+        <form action="{% url 'newsletter:subscribe' %}" method="post" class="d-flex gap-2">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <input type="email" name="email" class="form-control form-control-sm" placeholder="you@example.com" required>
+          <button class="btn btn-accent btn-sm">Join</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Something broke — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <span class="tape-badge mb-3 d-inline-block">500</span>
+  <h1>We spilled some sawdust in the gears.</h1>
+  <p class="text-muted">Something went wrong on our end. Please try again shortly.</p>
+  <a href="{% url 'blog:home' %}" class="btn btn-primary mt-2">Back to homepage</a>
+</div>
+{% endblock %}

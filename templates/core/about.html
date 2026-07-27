@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}About — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <span class="tape-badge mb-2 d-inline-block">Our story</span>
+      <h1 class="mb-4">About {{ site_settings.site_name }}</h1>
+      <p class="lead">{{ site_settings.tagline }}</p>
+      <p>{{ site_settings.footer_about|default:"We started this site to make DIY approachable — clear instructions, honest cost and time estimates, and no fluff. Every tutorial is written to be followed by someone doing the project for the first time." }}</p>
+      <div class="row g-4 mt-4">
+        <div class="col-md-4">
+          <div class="sidebar-card text-center"><i class="bi bi-check2-circle fs-2 text-primary"></i><h6 class="mt-2">Tested projects</h6><p class="small text-muted mb-0">Every tutorial lists real materials, tools, and time.</p></div>
+        </div>
+        <div class="col-md-4">
+          <div class="sidebar-card text-center"><i class="bi bi-piggy-bank fs-2 text-primary"></i><h6 class="mt-2">Budget-aware</h6><p class="small text-muted mb-0">Cost estimates so there are no surprises.</p></div>
+        </div>
+        <div class="col-md-4">
+          <div class="sidebar-card text-center"><i class="bi bi-shield-check fs-2 text-primary"></i><h6 class="mt-2">Safety first</h6><p class="small text-muted mb-0">Clear safety notes on every applicable project.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

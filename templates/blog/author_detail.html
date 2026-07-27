@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ author.username }} — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="sidebar-card d-flex align-items-center gap-3 mb-4">
+    {% if author.profile.avatar %}
+    <img src="{{ author.profile.avatar.url }}" class="rounded-circle" style="width:70px;height:70px;object-fit:cover;">
+    {% else %}
+    <i class="bi bi-person-circle fs-1 text-primary"></i>
+    {% endif %}
+    <div>
+      <h4 class="mb-0">{{ author.get_full_name|default:author.username }}</h4>
+      {% if author.profile.bio %}<p class="text-muted small mb-0">{{ author.profile.bio }}</p>{% endif %}
+    </div>
+  </div>
+
+  <h5 class="mb-3">Posts by {{ author.username }}</h5>
+  <div class="row g-4">
+    {% for post in posts %}
+    <div class="col-md-4">
+      <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-reset">
+        <div class="post-card">
+          {% if post.featured_image %}<img src="{{ post.featured_image.url }}" class="post-thumb" alt="{{ post.title }}">
+          {% else %}<div class="post-thumb"></div>{% endif %}
+          <div class="post-body"><div class="post-title">{{ post.title }}</div></div>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-muted">No published posts yet.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

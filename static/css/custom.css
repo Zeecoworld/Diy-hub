@@ -1,0 +1,250 @@
+:root {
+  --color-primary: #2E7D32;
+  --color-primary-dark: #21592a;
+  --color-secondary: #66BB6A;
+  --color-accent: #FFB300;
+  --color-bg: #F8F9FA;
+  --color-text: #222222;
+  --color-muted: #6b7280;
+  --color-card: #ffffff;
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius: 14px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(46, 125, 50, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 125, 50, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--color-primary); }
+a:hover { color: var(--color-primary-dark); }
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+.btn-accent {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #222;
+  font-weight: 600;
+}
+.btn-accent:hover { background-color: #e6a200; color: #222; }
+
+.text-accent { color: var(--color-accent); }
+.bg-primary-soft { background: rgba(46, 125, 50, 0.08); }
+
+/* ---- Navbar ---- */
+.navbar-diyhub {
+  background: #ffffff;
+  border-bottom: 3px dashed rgba(46, 125, 50, 0.25);
+}
+.navbar-brand-diyhub {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-primary) !important;
+}
+.navbar-brand-diyhub .dot { color: var(--color-accent); }
+
+/* ---- Signature element: "tape label" badges on category/tag chips ---- */
+.tape-badge {
+  display: inline-block;
+  background: var(--color-accent);
+  color: #222;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  transform: rotate(-2deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+  position: relative;
+}
+.tape-badge::before, .tape-badge::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 14px;
+  height: calc(100% + 8px);
+  background: rgba(255,255,255,0.35);
+}
+.tape-badge::before { left: 6px; transform: skewX(-10deg); }
+.tape-badge::after { right: 6px; transform: skewX(10deg); }
+
+/* ---- Hero category cards ---- */
+.category-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(160deg, var(--color-primary), var(--color-secondary));
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+.category-card:hover {
+  transform: translateY(-6px) rotate(-0.4deg);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  color: #fff;
+}
+.category-card .cat-overlay {
+  width: 100%;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+}
+.category-card .cat-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* ---- Article / post cards ---- */
+.post-card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(46, 125, 50, 0.12);
+}
+.post-card .post-thumb {
+  height: 190px;
+  object-fit: cover;
+  width: 100%;
+  background: var(--color-secondary);
+}
+.post-card .post-body { padding: 1.1rem 1.2rem 1.3rem; }
+.post-card .post-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+.post-meta {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.difficulty-chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 20px;
+  border: 1.5px dashed var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+/* ---- Featured hero ---- */
+.hero-featured {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+}
+.hero-featured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.75) 10%, rgba(0,0,0,0.05) 70%);
+}
+.hero-featured .hero-content { position: relative; z-index: 2; padding: 2.2rem; color: #fff; }
+
+/* ---- Sidebar ---- */
+.sidebar-card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 1.2rem;
+  margin-bottom: 1.4rem;
+}
+.sidebar-card h5 {
+  font-size: 0.95rem;
+  border-bottom: 2px dashed rgba(46,125,50,0.25);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+/* ---- Newsletter box ---- */
+.newsletter-box {
+  background: linear-gradient(135deg, var(--color-primary), #1f5c23);
+  border-radius: var(--radius);
+  color: #fff;
+  padding: 1.4rem;
+}
+
+/* ---- Footer ---- */
+footer.site-footer {
+  background: #17301a;
+  color: #d8e8da;
+}
+footer.site-footer a { color: #ffffff; }
+footer.site-footer h6 {
+  font-family: var(--font-heading);
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Affiliate product box ---- */
+.affiliate-box {
+  border: 1.5px solid rgba(46,125,50,0.2);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  background: #fcfdfb;
+}
+
+/* ---- Back to top ---- */
+#backToTop {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: none;
+  z-index: 999;
+}
+
+/* ---- Reading progress bar ---- */
+#readingProgress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--color-accent);
+  width: 0%;
+  z-index: 1050;
+}
+
+@media (max-width: 767px) {
+  .hero-featured { min-height: 280px; }
+  .category-card { height: 150px; }
+}

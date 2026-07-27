@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Search{% if query %} — “{{ query }}”{% endif %} — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4">Search projects</h1>
+  <form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+      <input type="search" name="q" class="form-control" placeholder="Search tutorials…" value="{{ query }}">
+    </div>
+    <div class="col-md-3">
+      <select name="category" class="form-select">
+        <option value="">All categories</option>
+        {% for cat in categories %}
+        <option value="{{ cat.slug }}" {% if cat.slug == category_slug %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select name="difficulty" class="form-select">
+        <option value="">Any difficulty</option>
+        <option value="beginner" {% if difficulty == 'beginner' %}selected{% endif %}>Beginner</option>
+        <option value="intermediate" {% if difficulty == 'intermediate' %}selected{% endif %}>Intermediate</option>
+        <option value="advanced" {% if difficulty == 'advanced' %}selected{% endif %}>Advanced</option>
+      </select>
+    </div>
+    <div class="col-md-1">
+      <button class="btn btn-primary w-100" type="submit">Go</button>
+    </div>
+  </form>
+
+  <p class="text-muted">{{ page_obj.paginator.count }} result{{ page_obj.paginator.count|pluralize }}{% if query %} for “{{ query }}”{% endif %}</p>
+
+  <div class="row g-4">
+    {% for post in page_obj %}
+    <div class="col-md-4">
+      <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-reset">
+        <div class="post-card">
+          {% if post.featured_image %}<img src="{{ post.featured_image.url }}" class="post-thumb" alt="{{ post.title }}">
+          {% else %}<div class="post-thumb"></div>{% endif %}
+          <div class="post-body">
+            <span class="tape-badge">{{ post.category.name }}</span>
+            <div class="post-title">{{ post.title }}</div>
+            <p class="small text-muted mt-1 mb-2">{{ post.excerpt|truncatewords:16 }}</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-muted">No projects match your search yet.</div>
+    {% endfor %}
+  </div>
+
+  {% include "blog/_pagination.html" %}
+</div>
+{% endblock %}

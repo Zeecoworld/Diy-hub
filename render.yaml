@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: diyhub-web
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: bash start.sh
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      - key: SITE_DOMAIN
+        value: diyhub-web.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: diyhub-db
+          property: connectionString
+      - key: CLOUDINARY_URL
+        sync: false
+databases:
+  - name: diyhub-db
+    plan: free
+    databaseName: diyhub
+    user: diyhub

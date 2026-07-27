@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    command: gunicorn diyhub_project.wsgi:application --bind 0.0.0.0:8000 --workers 3
+    volumes:
+      - media_data:/app/media
+      - static_data:/app/staticfiles
+      - sqlite_data:/app/data
+    environment:
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
+      - DJANGO_DEBUG=False
+      - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      - SITE_DOMAIN=${SITE_DOMAIN:-localhost}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+volumes:
+  media_data:
+  static_data:
+  sqlite_data:

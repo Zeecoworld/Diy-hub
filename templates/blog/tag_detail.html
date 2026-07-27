@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}#{{ tag.name }} — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <span class="tape-badge mb-2 d-inline-block">Tag</span>
+  <h1 class="mb-4">#{{ tag.name }}</h1>
+
+  <div class="row g-4">
+    {% for post in posts %}
+    <div class="col-md-4">
+      <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-reset">
+        <div class="post-card">
+          {% if post.featured_image %}<img src="{{ post.featured_image.url }}" class="post-thumb" alt="{{ post.title }}">
+          {% else %}<div class="post-thumb"></div>{% endif %}
+          <div class="post-body">
+            <div class="post-title">{{ post.title }}</div>
+            <p class="small text-muted mt-1 mb-2">{{ post.excerpt|truncatewords:16 }}</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-muted">No projects tagged yet.</div>
+    {% endfor %}
+  </div>
+
+  {% include "blog/_pagination.html" %}
+</div>
+{% endblock %}

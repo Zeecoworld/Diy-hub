@@ -1,0 +1,9 @@
+cloudinary==1.45.0
+crispy-bootstrap5==2026.3
+dj-database-url==3.0.1
+Django==6.0.7
+django-crispy-forms==2.6
+gunicorn==26.0.0
+pillow==12.3.0
+psycopg[binary]==3.2.11
+whitenoise==6.12.0

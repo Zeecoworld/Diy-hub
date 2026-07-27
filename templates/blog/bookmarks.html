@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Saved articles — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4"><i class="bi bi-bookmark-heart"></i> Your saved articles</h1>
+  <div class="row g-4">
+    {% for post in posts %}
+    <div class="col-md-4">
+      <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-reset">
+        <div class="post-card">
+          {% if post.featured_image %}<img src="{{ post.featured_image.url }}" class="post-thumb" alt="{{ post.title }}">
+          {% else %}<div class="post-thumb"></div>{% endif %}
+          <div class="post-body"><div class="post-title">{{ post.title }}</div></div>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-muted">You haven't saved any articles yet — click the bookmark icon on a project to save it here.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
