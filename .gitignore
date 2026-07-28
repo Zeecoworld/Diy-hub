@@ -8,3 +8,4 @@ media/
 .DS_Store
 *.log
 .env.example
+henv/
