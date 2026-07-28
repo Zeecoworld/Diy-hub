@@ -101,7 +101,7 @@ WSGI_APPLICATION = 'diyhub_project.wsgi.application'
 DATABASE_URL = os.environ.get('DATABASE_URL')
 
 
-if os.environ.get('DB_NAME'):
+if os.environ.get('NAME'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
