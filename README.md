@@ -12,13 +12,13 @@ This project demonstrates how to build a scalable **Django content platform, tut
 
 Add your deployed application here:
 
-**Live Website:** YOUR_LIVE_WEBSITE_URL
+**Live Website:** www.zeecomedia.net
 
-**GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
+**GitHub Repository:** https://github.com/Zeecoworld/Diy-hub
 
-**Developer:** YOUR_NAME
+**Developer:** ISAAC YAKUBU
 
-**Contact:** YOUR_EMAIL_OR_PORTFOLIO_URL
+**Contact:** engrisaac1234@gmail.com
 
 ## Why DIYHub?
 
